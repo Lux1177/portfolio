@@ -8,16 +8,17 @@
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
-    "type-check": "vue-tsc --build --force"
+    "type-check": "vue-tsc --build --force",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
+    "@iconify/vue": "^4.1.2",
     "@vueuse/core": "^11.1.0",
     "pinia": "^2.1.7",
-    "vue": "^3.4.29",
-    "vue3-drr-grid-layout": "^1.9.7"
+    "vue": "^3.4.29"
   },
   "devDependencies": {
-    "@iconify/vue": "^4.1.2",
     "@tsconfig/node20": "^20.1.4",
     "@types/node": "^20.14.5",
     "@vitejs/plugin-vue": "^5.0.5",
@@ -28,6 +29,7 @@
     "tailwindcss": "^3.4.12",
     "typescript": "~5.4.0",
     "vite": "^5.3.1",
+    "vitest": "^2.1.9",
     "vue-tsc": "^2.0.21"
   }
 }

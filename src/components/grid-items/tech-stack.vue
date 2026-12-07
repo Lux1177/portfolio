@@ -2,69 +2,21 @@
 import Slider from "@/components/grid-items/slider.vue";
 import {techs} from "@/components/grid-items/techs"
 import {Icon} from "@iconify/vue";
+
+// Достаточно нескольких повторов, чтобы лента была шире экрана (Slider сам дублирует контент).
+const REPEATS = 3
+const items = Array.from({length: REPEATS}, (_, r) => techs.map((tech) => ({...tech, key: `${r}-${tech.name}`}))).flat()
 </script>
 
 <template>
 
 	<div class="mx-7">
 
-		<div class="slider-container">
-			<Slider :speed="1200">
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
+		<div class="slider-container" data-theme-live="tech">
+			<Slider :speed="200">
+				<span v-for="tech in items" :key="tech.key" class="tech-icon-container">
 					<Icon :icon="tech.icon" class="tech-icon"/>
 				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
-					<Icon :icon="tech.icon" class="tech-icon"/>
-				</span>
-
 			</Slider>
 		</div>
 
@@ -88,8 +40,10 @@ import {Icon} from "@iconify/vue";
 }
 
 .tech-icon-container {
-	@apply p-3 bg-gray-600/15 dark:bg-[#272628] flex justify-center items-center rounded-2xl mx-1
-	transition-colors duration-300;
+	@apply p-3 flex justify-center items-center rounded-2xl mx-1;
+	background: var(--tile-fill);
+	border: 1px solid var(--tile-border);
+	box-shadow: var(--tile-shadow);
 }
 
 .tech-icon {

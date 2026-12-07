@@ -47,17 +47,17 @@ defineProps({
 
 			<div class="flex uppercase font-semibold text-2xl items-center gap-2 dark:text-wh">
 				<h4>{{ projectName }}</h4>
-				<a :href="projectLink" class="transition-colors duration-300 rounded-full p-1.5 border border-transparent
+				<a :aria-label="`Open ${projectName} on GitHub`" :href="projectLink" class="transition-colors duration-300 rounded-full p-1.5 border border-transparent
 					hover:dark:bg-transparent hover:dark:border-gray-700/80 hover:bg-white hover:dark:text-wh relative
 					tooltip-container text-gray-800/70 hover:text-black dark:text-gray-400/80"
-				   target="_blank">
+				   rel="noopener noreferrer" target="_blank">
 					<Icon icon="icon-park-outline:send-one"/>
 				</a>
 			</div>
 
-			<div class="dark:text-gray-400/80 text-[#211e4c] flex gap-1.5 font-bold flex-wrap">
+			<div class="dark:text-gray-300/90 text-[#2d2a73] flex gap-1.5 font-bold flex-wrap">
 				<span v-for="tech in technologies" :key="tech as string"
-				      class="text-[0.77rem] dark:bg-gray-400/25 bg-black/10 rounded-full px-2 py-0.5">
+				      class="text-[0.77rem] dark:bg-white/10 bg-indigo-600/10 rounded-full px-2 py-0.5">
 					{{ tech }}
 				</span>
 			</div>

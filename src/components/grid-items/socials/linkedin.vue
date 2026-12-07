@@ -8,7 +8,7 @@ const link: string = 'https://www.linkedin.com/in/lux1177'
 
 <template>
 
-	<Social :link="link" icon="mdi:linkedin"/>
+	<Social :link="link" icon="mdi:linkedin" label="LinkedIn"/>
 
 </template>
 

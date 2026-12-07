@@ -1,84 +1,47 @@
 <script lang="ts" setup>
 
-import {GridItem, GridLayout} from "vue3-drr-grid-layout";
+import {DragGrid} from "@/lib/drag-grid";
 import GridItemContent from "@/components/grid-items/grid-item-content.vue";
-import type {IGrid} from "@/utils/IGrid";
+import {GRID_OPTIONS} from "@/layout/config";
+import {tiles} from "@/layout/tiles";
 
 defineProps<{
-	layout: IGrid[],
-	rowHeight: number,
-	isDraggable: boolean,
+	/** Текущая вкладка: all | about | work */
+	tab: string,
+	draggable: boolean,
 }>()
 
 </script>
 
 <template>
-	<grid-layout
-		:col-num="12"
-		:is-draggable="isDraggable"
-		:isResizable="false"
-		:layout="layout"
-		:margin="[15, 15, 15, 15]"
-		:row-height="rowHeight"
-		:useCssTransforms="true"
-	>
-		<template #default="{ gridItemProps }">
-			<grid-item
-				v-for="item in layout"
-				:key="item.i"
-				:h="item.h"
-				:i="item.i"
-				:w="item.w"
-				:x="item.x"
-				:y="item.y"
-				v-bind="gridItemProps"
-			>
-				<grid-item-content>
-					<component :is="item.component"/>
-				</grid-item-content>
-			</grid-item>
+	<DragGrid :draggable="draggable" :options="GRID_OPTIONS" :tab="tab" :tiles="tiles">
+		<template #default="{ tile }">
+			<grid-item-content>
+				<component :is="tile.component"/>
+			</grid-item-content>
 		</template>
-	</grid-layout>
+	</DragGrid>
 </template>
 
 <style scoped>
 
-.vue-grid-item {
-	-webkit-backdrop-filter: blur(20px);
-	backdrop-filter: blur(20px);
+/* Внешний слой карточки: размытие того, что под ней (фон страницы), радиус и тень. Заливка и рамка в grid-item-content. */
+:deep(.dg-item) {
+	-webkit-backdrop-filter: blur(24px) saturate(1.5);
+	backdrop-filter: blur(24px) saturate(1.5);
 	border-radius: 1.6rem;
-	box-sizing: border-box;
-	transition: all .350s ease-in-out;
-	transition-property: left, top, right;
-	@apply touch-none max-sm:!touch-auto;
+	background: transparent;
+	box-shadow: var(--card-shadow);
+	transition: box-shadow 0.35s ease;
 }
 
-.vue-grid-item.no-touch {
-	touch-action: none
+:deep(.dg-item:hover) {
+	box-shadow: var(--card-shadow-hover);
 }
 
-.vue-grid-item.css-transforms {
-	left: 0;
-	right: auto;
-	transition-property: transform;
-}
-
-.vue-grid-item.vue-draggable-dragging {
-	transition: none;
-	z-index: 3;
-}
-
-.vue-grid-item.disable-user-select {
-	user-select: none;
-}
-
-.vue-grid-layout {
-	position: relative;
-	transition: height .2s ease;
-}
-
-.vue-grid-item {
-	@apply !bg-transparent !rounded-[1.6rem];
+:deep(.dg-item.is-dragging),
+:deep(.dg-item.is-grabbed) {
+	box-shadow: var(--card-shadow-drag);
 }
 
 </style>

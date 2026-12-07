@@ -8,7 +8,7 @@ const link: string = 'https://www.instagram.com/lux1177/'
 
 <template>
 
-	<Social :link="link" icon="mdi:instagram"/>
+	<Social :link="link" icon="mdi:instagram" label="Instagram"/>
 
 </template>
 

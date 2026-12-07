@@ -9,6 +9,7 @@
 		<div
 			:class="{ reverse: isReversed }"
 			:style="{ animationDuration: animationSpeed }"
+			aria-hidden="true"
 			class="marquee__content">
 			<slot></slot>
 		</div>
@@ -63,6 +64,12 @@ const isReversed: ComputedRef<boolean> = computed(() => props.reverse);
 
 .marquee__content.reverse {
 	animation: scrollReverse linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.marquee__content {
+		animation: none;
+	}
 }
 
 @keyframes scrollReverse {

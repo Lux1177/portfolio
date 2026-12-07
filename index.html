@@ -1,26 +1,95 @@
-<!doctype html>
+<!DOCTYPE html>
 <html class="" lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<link href="/logo.png" rel="icon" />
-		<meta content="width=device-width, initial-scale=1.0" name="viewport" />
-		<meta
-			content="Personal portfolio website by Umarjon Alimdjanov"
-			name="description"
-		/>
-		<meta content="notranslate" name="googlebot" />
-		<meta content="Portfolio, WEb Developer, VueJS, JS" name="keywords" />
-		<meta content="Umarjon Alimdjanov" name="author" />
-		<link href="https://fonts.googleapis.com" rel="preconnect" />
-		<link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-			rel="stylesheet"
-		/>
-		<title>Umarjon Alimdjanov | Portfolio</title>
-	</head>
-	<body>
-		<div id="app"></div>
-		<script src="/src/main.ts" type="module"></script>
-	</body>
+<head>
+	<meta charset="UTF-8">
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<meta content="#cdd9fc" media="(prefers-color-scheme: light)" name="theme-color">
+	<meta content="#07080d" media="(prefers-color-scheme: dark)" name="theme-color">
+	<!-- Тема выставляется до первой отрисовки, чтобы не было мигания светлой темы.
+	     Цвет панели браузера (theme-color) — по выбранной теме, а не только по системной. -->
+	<script>
+		(function () {
+			try {
+				var t = localStorage.getItem('theme');
+				if (t !== 'light' && t !== 'dark') {
+					t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				}
+				document.documentElement.className = t;
+				var c = t === 'dark' ? '#07080d' : '#e9e8ef';
+				document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c); });
+			} catch (e) {
+			}
+		})();
+	</script>
+	<link href="/logo.png" rel="icon">
+	<title>Umarjon Alimdjanov | Web Developer Portfolio</title>
+	<meta content="Portfolio of Umarjon Alimdjanov, a web developer from Tashkent working with Vue, Nuxt and TypeScript. Projects, tech stack and CV." name="description">
+	<meta content="Umarjon Alimdjanov" name="author">
+	<meta content="Portfolio, Web Developer, VueJS, NuxtJS, JavaScript, TypeScript" name="keywords">
+	<link href="https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/" rel="canonical">
+
+	<!-- Open Graph / Twitter: превью ссылки в Telegram, LinkedIn, Slack и т.д. -->
+	<!-- При переходе на свой домен замените https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app на новый адрес (здесь, в robots.txt и sitemap.xml) -->
+	<meta content="website" property="og:type">
+	<meta content="Umarjon Alimdjanov" property="og:site_name">
+	<meta content="Umarjon Alimdjanov | Web Developer Portfolio" property="og:title">
+	<meta content="Web developer from Tashkent: Vue, Nuxt, TypeScript. Projects, tech stack and CV." property="og:description">
+	<meta content="https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/" property="og:url">
+	<meta content="https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/og-image.png" property="og:image">
+	<meta content="1200" property="og:image:width">
+	<meta content="630" property="og:image:height">
+	<meta content="Umarjon Alimdjanov, web developer" property="og:image:alt">
+	<meta content="summary_large_image" name="twitter:card">
+	<meta content="Umarjon Alimdjanov | Web Developer Portfolio" name="twitter:title">
+	<meta content="Web developer from Tashkent: Vue, Nuxt, TypeScript. Projects, tech stack and CV." name="twitter:description">
+	<meta content="https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/og-image.png" name="twitter:image">
+
+	<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Person",
+			"name": "Umarjon Alimdjanov",
+			"jobTitle": "Web Developer",
+			"url": "https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/",
+			"sameAs": [
+				"https://github.com/Lux1177",
+				"https://www.linkedin.com/in/lux1177",
+				"https://www.instagram.com/lux1177/"
+			]
+		}
+	</script>
+
+	<link href="https://fonts.googleapis.com" rel="preconnect">
+	<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&display=swap" rel="stylesheet">
+	<style>
+		.boot { color: #1d1d1d; }
+		html.dark .boot { color: #e7e9ee; }
+		.boot a { color: inherit; }
+	</style>
+</head>
+<body>
+<!-- Содержимое #app заменяется Vue при монтировании. До этого (и для краулеров без JS) виден этот текст. -->
+<div id="app">
+	<main class="boot"
+	      style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font-family:Montserrat,sans-serif">
+		<h1 style="font-size:2rem;margin:0">Umarjon Alimdjanov</h1>
+		<p style="margin:0">Web developer (Vue, Nuxt, TypeScript), Tashkent.</p>
+		<ul style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center">
+			<li><a href="https://github.com/Lux1177/crm-system-nuxt">CRM System</a></li>
+			<li><a href="https://github.com/Lux1177/vue-sneakers">Sneakers Shop</a></li>
+			<li><a href="https://github.com/Lux1177/book-front">E-Book website</a></li>
+			<li><a href="https://github.com/Lux1177/api-starter-kit">Symfony Starter-kit</a></li>
+		</ul>
+		<p style="margin:0">
+			<a href="https://github.com/Lux1177">GitHub</a> ·
+			<a href="https://www.linkedin.com/in/lux1177">LinkedIn</a> ·
+			<a href="mailto:ualimdjanov10@gmail.com">Email</a> ·
+			<a href="/CV.pdf">CV (PDF)</a>
+		</p>
+		<noscript><p>Enable JavaScript to see the interactive portfolio.</p></noscript>
+	</main>
+</div>
+<script src="/src/main.ts" type="module"></script>
+</body>
 </html>

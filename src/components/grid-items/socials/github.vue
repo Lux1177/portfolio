@@ -8,7 +8,7 @@ const link = 'https://github.com/Lux1177'
 
 <template>
 
-	<Social :link="link" icon="mdi:github"/>
+	<Social :link="link" icon="mdi:github" label="GitHub"/>
 
 </template>
 

@@ -1,3 +1,127 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ---------- Невыделяемый интерфейс ---------- */
+/* Выделение текста и перетаскивание картинок портит вид карточек, поэтому они отключены везде. */
+html {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg,
+a {
+	-webkit-user-drag: none;
+	user-drag: none;
+}
+
+/* pointer-events: none не даёт перетащить картинку в Firefox; клики уходят на родителя */
+img {
+	pointer-events: none;
+}
+
+/* ---------- Материал интерфейса: стеклянные карточки, таб, «таблетки» ---------- */
+:root,
+html.light {
+	--ink-rgb: 21 21 59;
+	--cursor-dot: #15153b;
+	--cursor-cloud-opacity: 0.42;
+	--card-fill: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.62) 55%, rgba(255, 255, 255, 0.74) 100%);
+	--card-border: rgba(255, 255, 255, 0.95);
+	--card-inset: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(70, 80, 190, 0.1);
+	--card-shadow: 0 1px 2px rgba(30, 40, 110, 0.06), 0 10px 22px -8px rgba(55, 65, 200, 0.22), 0 36px 64px -24px rgba(60, 60, 210, 0.38);
+	--card-shadow-hover: 0 1px 2px rgba(30, 40, 110, 0.08), 0 16px 32px -8px rgba(55, 65, 200, 0.3), 0 46px 76px -24px rgba(60, 60, 210, 0.5);
+	--card-shadow-drag: 0 44px 84px -16px rgba(50, 50, 200, 0.55);
+	--card-spot: rgba(255, 255, 255, 1);
+	--card-spot-tint: rgba(99, 102, 241, 0.16);
+	--card-ring: rgba(99, 102, 241, 0.75);
+
+	--tabs-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.52));
+	--tabs-border: rgba(255, 255, 255, 0.95);
+	--tabs-shadow: inset 0 1px 0 #ffffff, 0 12px 30px -10px rgba(60, 70, 200, 0.4), 0 2px 6px rgba(40, 50, 140, 0.1);
+
+	/* Активная «таблетка» в светлой теме: насыщенный индиго-фиолетовый акцент (якорь композиции) */
+	--pill-fill: linear-gradient(135deg, #5b63f5 0%, #8f5cf7 100%);
+	--pill-border: rgba(255, 255, 255, 0.55);
+	--pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px -6px rgba(91, 99, 245, 0.65), 0 2px 4px rgba(60, 60, 180, 0.25);
+
+	--tile-fill: rgba(255, 255, 255, 0.85);
+	--tile-border: #ffffff;
+	--tile-shadow: 0 6px 14px -6px rgba(60, 70, 200, 0.35);
+
+	--tab-idle: #4a4d85;
+	--tab-hover: #23245f;
+	--tab-active: #ffffff;
+}
+
+html.dark {
+	--ink-rgb: 0 0 0;
+	--cursor-dot: #ffffff;
+	--cursor-cloud-opacity: 0.85;
+	--card-fill: linear-gradient(155deg, rgba(34, 36, 54, 0.7) 0%, rgba(17, 18, 28, 0.6) 60%, rgba(22, 23, 36, 0.66) 100%);
+	--card-border: rgba(255, 255, 255, 0.09);
+	--card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+	--card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -12px rgba(0, 0, 0, 0.6);
+	--card-shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.4), 0 20px 44px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(120, 130, 255, 0.12);
+	--card-shadow-drag: 0 34px 70px -14px rgba(0, 0, 0, 0.75), 0 0 40px -10px rgba(100, 110, 255, 0.35);
+	--card-spot: rgba(150, 160, 255, 0.2);
+	--card-spot-tint: rgba(120, 100, 255, 0.1);
+	--card-ring: rgba(140, 155, 255, 0.75);
+
+	--tabs-fill: rgba(22, 24, 38, 0.62);
+	--tabs-border: rgba(255, 255, 255, 0.09);
+	--tabs-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+
+	--pill-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
+	--pill-border: rgba(255, 255, 255, 0.16);
+	--pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px -8px rgba(100, 110, 255, 0.55);
+
+	--tile-fill: rgba(255, 255, 255, 0.05);
+	--tile-border: rgba(255, 255, 255, 0.08);
+	--tile-shadow: none;
+
+	--tab-idle: #9aa1b8;
+	--tab-hover: #dfe3f3;
+	--tab-active: #ffffff;
+}
+
+/* Имя в светлой теме: градиент от глубокого индиго к орхидее */
+html.light .name-title {
+	width: fit-content;
+	background: linear-gradient(110deg, #17164a 10%, #4f46e5 55%, #c026d3 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Карта в светлой теме: лёгкий индиговый тон, чтобы жёлтые дороги не выбивались из палитры */
+.map-tint {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(168, 85, 247, 0.1) 55%, rgba(236, 72, 153, 0.1));
+	mix-blend-mode: multiply;
+}
+
+html.dark .map-tint {
+	display: none;
+}
+
+/* Серая подпись в светлой теме: чуть темнее, чтобы контраст на стекле был не ниже 4.5:1 (в тёмной цвет прежний) */
+html.light .label-muted {
+	color: #5f5d82;
+}
+
+/* Базовый цвет текста в светлой теме: глубокий индиго вместо чисто чёрного (у элементов с явным цветом он прежний) */
+html.light {
+	color: rgb(var(--ink-rgb));
+}
+
+/* Кастомный курсор (components/cursor.vue): системный скрыт, пока работает свой. Класс ставится только для мыши. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+	cursor: none !important;
+}

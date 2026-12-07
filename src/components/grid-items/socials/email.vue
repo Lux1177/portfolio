@@ -8,7 +8,7 @@ const link = 'mailto:ualimdjanov10@gmail.com'
 
 <template>
 
-	<Social :link="link" icon="mage:email"/>
+	<Social :link="link" icon="mage:email" label="Email"/>
 
 </template>
 

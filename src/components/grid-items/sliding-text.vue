@@ -5,56 +5,13 @@ import {Icon} from "@iconify/vue";
 
 <template>
 
-	<div class="sliding-text-container">
-		<Slider :speed="100">
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
-			<span class="marquee__item font-[350]"> personal </span>
-			<span class="marquee__item font-bold"> portfolio </span>
-			<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
+	<div class="sliding-text-container" data-theme-live="text">
+		<Slider :speed="50">
+			<template v-for="n in 8" :key="n">
+				<span class="marquee__item font-[350]"> personal </span>
+				<span class="marquee__item font-bold"> portfolio </span>
+				<span class="marquee__item icon"> <Icon class="icon" icon="solar:sun-2-bold-duotone"/> </span>
+			</template>
 		</Slider>
 	</div>
 
