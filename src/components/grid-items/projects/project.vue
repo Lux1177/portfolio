@@ -30,11 +30,11 @@ defineProps({
 
 <template>
 
-	<div class="w-full h-full py-5 px-7 flex flex-col justify-between items-center pb-6">
+	<div class="w-full h-full py-5 px-7 grid grid-rows-[minmax(0,1fr)_auto] gap-4 pb-6">
 
 		<div
-			class="2xl:mb-7 w-full aspect-video rounded-xl overflow-hidden shadow-lg
-			img-shadow object-fill dark:shadow-slate-800 z-10 max-sm:aspect-5/3">
+			class="w-full min-h-0 rounded-xl overflow-hidden shadow-lg
+			img-shadow dark:shadow-slate-800 z-10">
 			<slot></slot>
 		</div>
 

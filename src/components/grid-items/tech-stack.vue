@@ -34,9 +34,13 @@ const items = Array.from({length: REPEATS}, (_, r) => techs.map((tech) => ({...t
 <style scoped>
 
 .slider-container {
-	@apply mt-14 mb-16 overflow-hidden;
+	@apply mt-10 mb-12 overflow-hidden;
 	-webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 	mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.slider-container :deep(.marquee) {
+	padding-block: 1rem;
 }
 
 .tech-icon-container {
