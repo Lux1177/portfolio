@@ -33,7 +33,7 @@ onMounted(() => {
 	const saveData = (navigator as Navigator & {connection?: {saveData?: boolean}}).connection?.saveData === true
 
 	const created = AuroraRenderer.create(el, {
-		baseScale: coarsePointer.matches ? 0.5 : 0.6,
+		baseScale: coarsePointer.matches ? 0.4 : 0.45,
 		drift: coarsePointer.matches,
 		onContextLost: () => (state.value = 'fallback'),
 		onContextRestored: () => applyMotionPreference(),
@@ -57,10 +57,13 @@ onMounted(() => {
 		}
 	}
 
-	// --- Тема: перерисовываем синхронно, чтобы кадр с новой темой был готов до снимка View Transition
+	let dark = html.classList.contains('dark')
 	const themeObserver = new MutationObserver(() => {
-		gl.setDark(html.classList.contains('dark'))
-		redraw()
+		const next = html.classList.contains('dark')
+		if (next === dark) return
+		dark = next
+		gl.setDark(dark, state.value === 'live' && !document.hidden)
+		if (state.value === 'still') redraw()
 	})
 	themeObserver.observe(html, {attributes: true, attributeFilter: ['class']})
 

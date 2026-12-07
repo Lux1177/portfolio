@@ -1,28 +1,17 @@
 <script lang="ts" setup>
 import {Icon} from '@iconify/vue';
-import {onBeforeUnmount, onMounted, type Ref, ref} from 'vue';
-import {ensureThemeClass, getTargetTheme, setTheme, type Theme, watchExternalTheme} from '@/utils/theme';
+import {onBeforeUnmount, onMounted, ref} from 'vue';
+import {ensureThemeClass, getCurrentTheme, setTheme, type Theme, watchExternalTheme} from '@/utils/theme';
 
 // Начальная тема уже выставлена инлайн-скриптом в index.html (до отрисовки),
 // поэтому здесь просто читаем текущее состояние <html>.
-const theme: Ref<Theme> = ref(getTargetTheme())
-const root = ref<HTMLElement | null>(null)
-// Анимация значков включается только после первого переключения (не играет при загрузке страницы).
-const touched = ref(false)
-
+const theme = ref(getCurrentTheme())
 let stopWatching: (() => void) | undefined
 
-function labelCenter(value: Theme) {
-	const rect = root.value?.querySelector(`label[for="${value}-theme"]`)?.getBoundingClientRect()
-	return rect && rect.width > 0 ? {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2} : undefined
-}
-
-// Волна расходится из центра выбранной кнопки: работает и для мыши, и для тача, и для клавиатуры.
 function select(value: Theme) {
 	if (theme.value === value) return
 	theme.value = value
-	touched.value = true
-	setTheme(value, labelCenter(value))
+	setTheme(value)
 }
 
 onMounted(() => {
@@ -31,8 +20,7 @@ onMounted(() => {
 	stopWatching = watchExternalTheme((value) => {
 		if (theme.value === value) return
 		theme.value = value
-		touched.value = true
-		setTheme(value, labelCenter(value), {persist: false})
+		setTheme(value, {persist: false})
 	})
 })
 
@@ -42,8 +30,8 @@ onBeforeUnmount(() => stopWatching?.())
 
 <template>
 
-	<div ref="root" :class="{touched}" aria-label="Color theme" class="theme-toggle cursor-pointer h-full w-full flex items-center p-[0.3rem]"
-	     data-theme-live="toggle" role="radiogroup">
+	<div aria-label="Color theme" class="theme-toggle cursor-pointer h-full w-full flex items-center p-[0.3rem]"
+	     role="radiogroup">
 		<input id="light-theme" :checked="theme === 'light'" class="sr-only" name="theme" type="radio" value="light"
 		       @change="select('light')">
 		<label aria-label="Light theme" class="tpill tpill-light" for="light-theme">
@@ -84,7 +72,7 @@ onBeforeUnmount(() => stopWatching?.())
 	height: 100%;
 	border-radius: 1.5rem;
 	color: var(--tab-idle);
-	transition: color 0.3s ease;
+	transition: color 0.18s ease;
 }
 
 .tpill:hover {
@@ -99,8 +87,7 @@ input[type=radio]:focus-visible + label {
 	@apply ring-2 ring-inset ring-sky-500;
 }
 
-/* Подложка следует за :checked, т.е. за выбором пользователя, а не за классом <html>:
-   реагирует мгновенно и сразу едет обратно, если волну развернули повторным кликом. */
+
 .tpill-indicator {
 	position: absolute;
 	top: 0.3rem;
@@ -120,34 +107,9 @@ input[type=radio]:focus-visible + label {
 	transform: translateX(100%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	/* Новый значок «проворачивается» на место; солнце — лучами, луна — покачиванием. */
-	.touched #light-theme:checked + .tpill .icon {
-		animation: sun-in 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.touched #dark-theme:checked + .tpill .icon {
-		animation: moon-in 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
-	.tpill-indicator {
+	.tpill, .tpill-indicator {
 		transition: none;
-	}
-}
-
-@keyframes sun-in {
-	from {
-		transform: rotate(-90deg) scale(0.6);
-		opacity: 0.4;
-	}
-}
-
-@keyframes moon-in {
-	from {
-		transform: rotate(45deg) scale(0.6);
-		opacity: 0.4;
 	}
 }
 

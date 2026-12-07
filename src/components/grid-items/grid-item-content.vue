@@ -27,7 +27,7 @@ onBeforeUnmount(dispose)
 	height: 100%;
 	overflow: hidden;
 	border-radius: 1.6rem;
-	background: var(--card-fill);
+	background: linear-gradient(155deg, var(--glass-top), var(--glass-mid) 55%, var(--glass-bottom));
 	border: 1px solid var(--card-border);
 	box-shadow: var(--card-inset);
 	/* Появление при загрузке: карточки всплывают по очереди (--order задаёт сетка) */

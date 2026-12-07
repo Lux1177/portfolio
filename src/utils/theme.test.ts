@@ -1,38 +1,37 @@
-import {describe, expect, it} from 'vitest'
-import {coverRadius, progressAtTime, revealDuration, timeAtProgress} from './theme'
+import {afterEach, expect, it, vi} from 'vitest'
+import {getCurrentTheme, setTheme} from './theme'
 
-describe('theme reveal geometry', () => {
-	it('covers the farthest corner of the viewport', () => {
-		expect(coverRadius({x: 0, y: 0}, 300, 400)).toBe(500)
-		expect(coverRadius({x: 300, y: 400}, 300, 400)).toBe(500)
-		expect(coverRadius({x: 150, y: 200}, 300, 400)).toBe(250)
-	})
+afterEach(() => vi.unstubAllGlobals())
 
-	it('keeps duration within 650–900 ms', () => {
-		expect(revealDuration(0)).toBe(650)
-		expect(revealDuration(400)).toBe(650)
-		expect(revealDuration(1000)).toBe(740)
-		expect(revealDuration(5000)).toBe(900)
+function mockPage() {
+	const classes = new Set(['light'])
+	const setItem = vi.fn()
+	const setAttribute = vi.fn()
+	vi.stubGlobal('localStorage', {setItem})
+	vi.stubGlobal('document', {
+		documentElement: {classList: {
+			contains: (name: string) => classes.has(name),
+			remove: (...names: string[]) => names.forEach(name => classes.delete(name)),
+			add: (name: string) => classes.add(name),
+		}},
+		querySelectorAll: () => [{setAttribute}],
 	})
+	return {classes, setItem, setAttribute}
+}
+
+it('applies and persists the latest choice even on immediate reversal', () => {
+	const {classes, setItem, setAttribute} = mockPage()
+	setTheme('dark')
+	expect(getCurrentTheme()).toBe('dark')
+	setTheme('light')
+	expect([...classes]).toEqual(['light'])
+	expect(setItem).toHaveBeenLastCalledWith('theme', 'light')
+	expect(setAttribute).toHaveBeenLastCalledWith('content', '#e9e8ef')
 })
 
-describe('reveal easing', () => {
-	it('starts and ends at the bounds', () => {
-		expect(progressAtTime(0)).toBeCloseTo(0, 5)
-		expect(progressAtTime(1)).toBeCloseTo(1, 5)
-	})
-
-	it('responds immediately: the circle is visible within the first 5% of the time', () => {
-		expect(progressAtTime(0.05)).toBeGreaterThan(0.08)
-	})
-
-	it('is monotonic and invertible', () => {
-		let prev = 0
-		for (let t = 0.05; t <= 1; t += 0.05) {
-			const p = progressAtTime(t)
-			expect(p).toBeGreaterThanOrEqual(prev)
-			expect(timeAtProgress(p)).toBeCloseTo(t, 3)
-			prev = p
-		}
-	})
+it('applies external changes without persisting them again', () => {
+	const {setItem} = mockPage()
+	setTheme('dark', {persist: false})
+	expect(getCurrentTheme()).toBe('dark')
+	expect(setItem).not.toHaveBeenCalled()
 })

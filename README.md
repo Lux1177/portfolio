@@ -39,9 +39,9 @@ a far ribbon layer for depth and faint topographic contours. It reacts to the cu
 and has separate light/dark palettes (`palette.ts`). On top of it: a dot grid that lights up around the cursor, film
 grain and a vignette (all CSS).
 
-- Runs at ~0.6 shader pixels per CSS pixel, capped at 30 fps; `QualityController` lowers the resolution on slow devices
+- Runs at 0.45 shader pixels per CSS pixel (0.4 on touch pointers, up to 430,000 pixels per frame), capped at 30 fps; `QualityController` lowers the resolution on slow devices
   and restores it carefully when frames get fast again.
-- The theme switch redraws synchronously, so the circular theme reveal always shows the new background.
+- Theme changes blend the shader palette over 180 ms on the existing render loop.
 - Degradation: no WebGL2 or lost context -> static CSS mesh gradient; `prefers-reduced-motion` / `saveData` -> a single
   still frame; hidden tab -> rendering paused; touch devices -> the light spot drifts on its own.
 - Palette and look: `palette.ts` (colours) and `shader.ts` (shape of the field).
@@ -73,7 +73,7 @@ it gathers and on press it shrinks. Colours: `--cursor-dot`, `--cursor-cloud-opa
 
 - Mouse/trackpad only (`hover: hover` + `pointer: fine`); on touch screens there is no custom cursor and the system one stays.
 - Idle cost is zero: one rAF loop runs only while the cloud catches up, movement is `transform` only.
-- `prefers-reduced-motion`: no inertia. During a theme switch the cursor is a live transition element (`data-theme-live`).
+- `prefers-reduced-motion`: no inertia.
 
 ## Icons (offline)
 

@@ -27,8 +27,8 @@ defineProps<{
 
 /* Внешний слой карточки: размытие того, что под ней (фон страницы), радиус и тень. Заливка и рамка в grid-item-content. */
 :deep(.dg-item) {
-	-webkit-backdrop-filter: blur(24px) saturate(1.5);
-	backdrop-filter: blur(24px) saturate(1.5);
+	-webkit-backdrop-filter: blur(10px) saturate(1.25);
+	backdrop-filter: blur(10px) saturate(1.25);
 	border-radius: 1.6rem;
 	background: transparent;
 	box-shadow: var(--card-shadow);

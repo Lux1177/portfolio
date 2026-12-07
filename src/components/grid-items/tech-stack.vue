@@ -12,7 +12,7 @@ const items = Array.from({length: REPEATS}, (_, r) => techs.map((tech) => ({...t
 
 	<div class="mx-7">
 
-		<div class="slider-container" data-theme-live="tech">
+		<div class="slider-container">
 			<Slider :speed="200">
 				<span v-for="tech in items" :key="tech.key" class="tech-icon-container">
 					<Icon :icon="tech.icon" class="tech-icon"/>

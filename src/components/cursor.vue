@@ -120,9 +120,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-	<!-- data-theme-live: во время смены темы курсор рисуется «живым», а не застывшим кадром старого снимка -->
 	<div v-if="enabled" :class="['cursor', `is-${state}`, {'is-visible': visible, 'is-pressed': pressed}]"
-	     aria-hidden="true" data-theme-live="cursor">
+	     aria-hidden="true">
 		<div ref="cloud" class="cursor-pos">
 			<div class="cursor-cloud"/>
 		</div>

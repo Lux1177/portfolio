@@ -1,110 +1,27 @@
-/*
- * Анимация смены темы. Логика запуска: src/utils/theme.ts
- */
-
-/* Отключаем стандартный cross-fade корня: новую тему раскрывает круг (маска, анимируется из JS). */
-::view-transition-old(root),
-::view-transition-new(root) {
-	animation: none;
-	mix-blend-mode: normal;
+@property --glass-top {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
 }
 
-::view-transition-old(root) {
-	z-index: 1;
+@property --glass-mid {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
 }
 
-::view-transition-new(root) {
-	z-index: 2;
+@property --glass-bottom {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
 }
 
-/* Снимки не перехватывают клики: повторное нажатие на переключатель во время волны
-   доходит до настоящей кнопки и плавно разворачивает переход (см. steer() в theme.ts). */
-::view-transition {
-	pointer-events: none;
-}
-
-/* Круговое раскрытие. Пока JS не запустил анимацию, новая тема скрыта (маска нулевого размера) —
-   никакого кадра с «полностью новой» страницей до старта волны. */
-html.theme-reveal::view-transition-new(root) {
-	-webkit-mask-image: linear-gradient(#000, #000);
-	mask-image: linear-gradient(#000, #000);
-	-webkit-mask-repeat: no-repeat;
-	mask-repeat: no-repeat;
-	-webkit-mask-size: 0 0;
-	mask-size: 0 0;
-}
-
-/* prefers-reduced-motion: без движения, только короткий мягкий cross-fade. */
-html.theme-reduced::view-transition-new(root) {
-	animation: theme-reduced-in 180ms ease-out both;
-}
-
-@keyframes theme-reduced-in {
-	from {
-		opacity: 0;
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		transition: --glass-top 180ms ease, --glass-mid 180ms ease, --glass-bottom 180ms ease, background-color 180ms ease;
 	}
-}
 
-/* На время снимка выключаем обычные transition, чтобы цвета внутри круга не «доезжали» заново. */
-html.theme-switching,
-html.theme-switching *,
-html.theme-switching *::before,
-html.theme-switching *::after {
-	transition: none !important;
-}
-
-/* Fallback без View Transitions: плавное перекрашивание всех цветов. */
-html.theme-fade,
-html.theme-fade *,
-html.theme-fade *::before,
-html.theme-fade *::after {
-	transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, fill 0.6s ease,
-	stroke 0.6s ease, box-shadow 0.6s ease, outline-color 0.6s ease, opacity 0.6s ease !important;
-}
-
-/*
- * «Живые» элементы (data-theme-live, см. src/utils/theme.ts): бегущие строки и переключатель темы.
- * Выносятся в отдельные группы перехода: снимок старого скрыт, новое всегда живое.
- */
-::view-transition-group(live-tech),
-::view-transition-group(live-text),
-::view-transition-group(live-toggle),
-::view-transition-group(live-cursor) {
-	animation: none;
-}
-
-::view-transition-old(live-tech),
-::view-transition-old(live-text),
-::view-transition-old(live-toggle),
-::view-transition-old(live-cursor) {
-	display: none;
-}
-
-::view-transition-new(live-tech),
-::view-transition-new(live-text),
-::view-transition-new(live-toggle),
-::view-transition-new(live-cursor) {
-	animation: none;
-	mix-blend-mode: normal;
-}
-
-/* Внутри них цвета плавно меняются с задержкой по расстоянию до точки клика (--theme-delay из JS). */
-html.theme-switching [data-theme-live],
-html.theme-switching [data-theme-live] * {
-	transition: color 0.5s ease var(--theme-delay, 0ms), background-color 0.5s ease var(--theme-delay, 0ms),
-	border-color 0.5s ease var(--theme-delay, 0ms), fill 0.5s ease var(--theme-delay, 0ms),
-	stroke 0.5s ease var(--theme-delay, 0ms) !important;
-}
-
-/* «Таблетка» переключателя едет и во время смены темы (правила выше глушат transition у всех элементов). */
-html.theme-switching .theme-toggle .tpill-indicator,
-html.theme-fade .theme-toggle .tpill-indicator {
-	transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	html.theme-switching .theme-toggle .tpill-indicator,
-	html.theme-fade .theme-toggle .tpill-indicator {
-		transition: none !important;
+	.grid-item-content, .tabs-pill {
+		transition: color 180ms ease, border-color 180ms ease;
 	}
 }

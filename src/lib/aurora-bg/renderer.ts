@@ -1,4 +1,4 @@
-import {mixPalette, type Palette} from './palette'
+import {mixPalette} from './palette'
 import {QualityController} from './quality'
 import {fragmentShader, VERTEX_SHADER} from './shader'
 
@@ -31,7 +31,9 @@ export class AuroraRenderer {
 	private readonly frameInterval: number
 	private readonly octaves: number
 
-	private palette: Palette = mixPalette(0)
+	private paletteFrom = 0
+	private paletteTarget = 0
+	private paletteStarted = 0
 	private mouse = {x: 0.5, y: 0.6, on: 0}
 	private scroll = 0
 	private drift: boolean
@@ -95,8 +97,17 @@ export class AuroraRenderer {
 
 	// ---------- Управление ----------
 
-	setDark(dark: boolean): void {
-		this.palette = mixPalette(dark ? 1 : 0)
+	private paletteProgress(now: number): number {
+		const progress = Math.min(1, (now - this.paletteStarted) / 180)
+		return this.paletteFrom + (this.paletteTarget - this.paletteFrom) * progress
+	}
+
+	setDark(dark: boolean, animate = false): void {
+		const now = performance.now()
+		const target = dark ? 1 : 0
+		this.paletteFrom = animate ? this.paletteProgress(now) : target
+		this.paletteTarget = target
+		this.paletteStarted = now
 	}
 
 	setPointer(nx: number, ny: number, on: number): void {
@@ -112,7 +123,8 @@ export class AuroraRenderer {
 	resize(): void {
 		this.cssW = Math.max(1, this.canvas.clientWidth)
 		this.cssH = Math.max(1, this.canvas.clientHeight)
-		const scale = this.quality.scale
+		// Bound fragment work on large and ultrawide displays.
+		const scale = Math.min(this.quality.scale, Math.sqrt(430_000 / (this.cssW * this.cssH)))
 		const w = Math.max(2, Math.round(this.cssW * scale))
 		const h = Math.max(2, Math.round(this.cssH * scale))
 		if (this.canvas.width !== w || this.canvas.height !== h) {
@@ -176,7 +188,7 @@ export class AuroraRenderer {
 			on = 0.7
 		}
 		const u = this.uniforms
-		const p = this.palette
+		const p = mixPalette(this.paletteProgress(performance.now()))
 		gl.uniform2f(u.u_res, this.canvas.width, this.canvas.height)
 		gl.uniform1f(u.u_time, t)
 		gl.uniform2f(u.u_mouse, x, y)

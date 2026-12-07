@@ -5,7 +5,7 @@ import {Icon} from "@iconify/vue";
 
 <template>
 
-	<div class="sliding-text-container" data-theme-live="text">
+	<div class="sliding-text-container">
 		<Slider :speed="50">
 			<template v-for="n in 8" :key="n">
 				<span class="marquee__item font-[350]"> personal </span>
