@@ -62,7 +62,7 @@ test('crawler files and preview metadata share the canonical origin', async ({ p
   const canonical = await page.locator('link[rel="canonical"]').getAttribute('href')
   if (process.env.SITE_URL) expect(canonical).toBe(new URL('/', process.env.SITE_URL).href)
   expect(await page.locator('meta[property="og:url"]').getAttribute('content')).toBe(canonical)
-  expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toBe(new URL('og-image.png', canonical).href)
+  expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toBe(new URL('portfolio-preview.jpg', canonical).href)
   expect(JSON.parse(await page.locator('script[type="application/ld+json"]').textContent()).url).toBe(canonical)
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: ' + new URL('sitemap.xml', canonical).href)
   expect(await (await request.get('/sitemap.xml')).text()).toContain('<loc>' + canonical + '</loc>')
@@ -103,4 +103,16 @@ test('tech carousel keeps even spacing at the loop boundary', async ({ page }) =
       expect(sample.rightBlank).toBeLessThanOrEqual(sample.spacing + 1)
     }
   }
+})
+
+test('share preview works without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, userAgent: 'TelegramBot' })
+  await page.goto(baseURL)
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+  expect(await page.locator('meta[name="twitter:image"]').getAttribute('content')).toBe(image)
+  const response = await page.request.get(new URL(new URL(image).pathname, baseURL).href)
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toContain('image/jpeg')
+  expect((await response.body()).subarray(0, 3)).toEqual(Buffer.from([0xff, 0xd8, 0xff]))
+  await page.context().close()
 })

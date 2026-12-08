@@ -1,6 +1,11 @@
 import { readdirSync } from 'node:fs'
 
 const siteUrl = new URL('/', process.env.SITE_URL || 'https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/').href
+const shareTitle = 'Umarjon Alimdjanov | Web Developer Portfolio'
+const shareDescription = 'Explore six projects by Umarjon Alimdjanov, a web developer in Tashkent working with Vue, Nuxt and TypeScript.'
+const shareImage = new URL('portfolio-preview.jpg', siteUrl).href
+const shareImageAlt = 'Umarjon Alimdjanov’s portfolio with previews of CRM System and Sneakers Shop.'
+
 const densities = [1, 2]
 const imagePresets = {
   portrait: { sizes: { sm: '128px' } },
@@ -37,28 +42,30 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: "Umarjon Alimdjanov | Web Developer Portfolio",
+      title: shareTitle,
       meta: [
         { charset: "UTF-8" },
         { content: "width=device-width, initial-scale=1.0", name: "viewport" },
         { content: "#cdd9fc", media: "(prefers-color-scheme: light)", name: "theme-color" },
         { content: "#07080d", media: "(prefers-color-scheme: dark)", name: "theme-color" },
-        { content: "Portfolio of Umarjon Alimdjanov, a web developer from Tashkent working with Vue, Nuxt and TypeScript. Projects, tech stack and CV.", name: "description" },
+        { content: shareDescription, name: "description" },
         { content: "Umarjon Alimdjanov", name: "author" },
         { content: "Portfolio, Web Developer, VueJS, NuxtJS, JavaScript, TypeScript", name: "keywords" },
         { content: "website", property: "og:type" },
         { content: "Umarjon Alimdjanov", property: "og:site_name" },
-        { content: "Umarjon Alimdjanov | Web Developer Portfolio", property: "og:title" },
-        { content: "Web developer from Tashkent: Vue, Nuxt, TypeScript. Projects, tech stack and CV.", property: "og:description" },
+        { content: shareTitle, property: "og:title" },
+        { content: shareDescription, property: "og:description" },
         { content: siteUrl, property: "og:url" },
-        { content: new URL('og-image.png', siteUrl).href, property: "og:image" },
+        { content: shareImage, property: "og:image" },
+        { content: "image/jpeg", property: "og:image:type" },
         { content: "1200", property: "og:image:width" },
         { content: "630", property: "og:image:height" },
-        { content: "Umarjon Alimdjanov, web developer", property: "og:image:alt" },
+        { content: shareImageAlt, property: "og:image:alt" },
         { content: "summary_large_image", name: "twitter:card" },
-        { content: "Umarjon Alimdjanov | Web Developer Portfolio", name: "twitter:title" },
-        { content: "Web developer from Tashkent: Vue, Nuxt, TypeScript. Projects, tech stack and CV.", name: "twitter:description" },
-        { content: new URL('og-image.png', siteUrl).href, name: "twitter:image" },
+        { content: shareTitle, name: "twitter:title" },
+        { content: shareDescription, name: "twitter:description" },
+        { content: shareImage, name: "twitter:image" },
+        { content: shareImageAlt, name: "twitter:image:alt" },
       ],
       link: [
         { href: "/logo.png", rel: "icon" },

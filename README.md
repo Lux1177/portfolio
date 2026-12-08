@@ -123,6 +123,6 @@ node scripts/gen-icons.mjs
 
 - Deploy the static files from `.output/public/` after running `npm run build`.
 - Set `SITE_URL` before building to change the canonical origin, social previews, JSON-LD, robots.txt and sitemap.xml together.
-- Preview card: `public/og-image.png` (1200x630). Replace with your own design if you like.
+- Social preview card: `public/portfolio-preview.jpg` (1200x630). Replace with your own design if you like.
 
 </details>
