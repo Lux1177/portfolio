@@ -1,8 +1,9 @@
 <script lang="ts" setup>
+import type {PortfolioTab} from "@/layout/config"
 import {onBeforeUnmount, onMounted, ref, watch} from "vue";
 import {useSpotlight} from "@/utils/spotlight";
 
-const tab = defineModel<string>({ required: true })
+const tab = defineModel<PortfolioTab>({ required: true })
 const root = ref<HTMLElement | null>(null)
 const {onPointerMove, dispose} = useSpotlight(root)
 

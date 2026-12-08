@@ -6,14 +6,14 @@ import type {BreakpointDef} from './types'
  * На сервере и до монтирования возвращает последний (самый широкий): на отрисовку это
  * не влияет, раскладку выбирает CSS, значение нужно только логике перетаскивания.
  */
-export function useActiveBreakpoint(breakpoints: readonly BreakpointDef[]): Ref<string> {
-	const active = ref(breakpoints[breakpoints.length - 1].name)
+export function useActiveBreakpoint(breakpoints: readonly [BreakpointDef, ...BreakpointDef[]]): Ref<string> {
+	const active = ref((breakpoints.at(-1) ?? breakpoints[0]).name)
 	let queries: MediaQueryList[] = []
 
 	const update = () => {
 		let name = breakpoints[0].name
 		breakpoints.forEach((bp, i) => {
-			if (queries[i].matches) name = bp.name
+			if (queries[i]?.matches) name = bp.name
 		})
 		active.value = name
 	}

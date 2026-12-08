@@ -15,13 +15,14 @@ import EBook from "@/components/grid-items/projects/e-book.vue";
 import AvaProject from "@/components/grid-items/projects/ava-project.vue";
 import IpdcFinance from "@/components/grid-items/projects/ipdc-finance.vue";
 import ApiStarter from "@/components/grid-items/projects/api-starter.vue";
+import type {PortfolioBreakpoint, PortfolioTab} from './config'
 import type {TileDef} from "@/lib/drag-grid";
 
 /**
  * Раскладка карточек: layouts[брейкпоинт][вкладка] = [x, y, w, h] в ячейках сетки (12 колонок).
  * Порядок в массиве = порядок в DOM.
  */
-export const tiles: TileDef[] = [
+export const tiles: TileDef<PortfolioBreakpoint, PortfolioTab>[] = [
 	{
 		id: 'personal-info',
 		component: PersonalInfo,

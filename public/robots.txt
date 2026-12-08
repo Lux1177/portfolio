@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/sitemap.xml

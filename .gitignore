@@ -31,3 +31,5 @@ coverage
 
 .nuxt/
 .output/
+
+test-results/

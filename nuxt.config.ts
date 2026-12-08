@@ -1,18 +1,22 @@
 import { readdirSync } from 'node:fs'
 
-const imageWidths = {
-  portrait: [128, 256],
-  map: [288, 576],
-  project: [360, 480, 600, 720, 960, 1200],
+const siteUrl = new URL('/', process.env.SITE_URL || 'https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/').href
+const densities = [1, 2]
+const imagePresets = {
+  portrait: { sizes: { sm: '128px' } },
+  map: { sizes: { sm: '288px' } },
+  project: { sizes: { sm: '360px', md: '480px', xl: '600px' } },
 }
 
 // CSR pages do not expose their images to Nitro's prerender crawler.
 const imageRoutes = readdirSync(new URL('./public/img/', import.meta.url))
   .filter(file => file.endsWith('.webp'))
   .flatMap(file => {
-    const widths = file === 'hello.webp' ? imageWidths.portrait
-      : file.endsWith('-map.webp') ? imageWidths.map : imageWidths.project
-    return widths.map(width => `/_ipx/w_${width}/img/${file}`)
+    const preset = file === 'hello.webp' ? imagePresets.portrait
+      : file.endsWith('-map.webp') ? imagePresets.map : imagePresets.project
+    const baseSizes = Object.values(preset.sizes)
+    const widths = new Set(baseSizes.flatMap(size => densities.map(d => parseInt(size, 10) * d)))
+    return [...widths].map(width => `/_ipx/w_${width}/img/${file}`)
   })
 
 export default defineNuxtConfig({
@@ -23,15 +27,13 @@ export default defineNuxtConfig({
   components: { dirs: [] },
   image: {
     provider: 'ipx',
-    densities: [1, 2],
-    presets: {
-      project: { sizes: 'sm:360px md:480px xl:600px' },
-    },
+    densities,
+    presets: imagePresets,
   },
-  nitro: { prerender: { routes: imageRoutes } },
+  nitro: { prerender: { routes: [...imageRoutes, '/robots.txt', '/sitemap.xml'] } },
   css: ['@fontsource-variable/montserrat/wght.css', '~/assets/main.css', '~/assets/theme-transition.css'],
   postcss: { plugins: { tailwindcss: {}, autoprefixer: {} } },
-  typescript: { tsConfig: { compilerOptions: { noUncheckedIndexedAccess: false } } },
+  runtimeConfig: { public: { siteUrl } },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
@@ -48,19 +50,19 @@ export default defineNuxtConfig({
         { content: "Umarjon Alimdjanov", property: "og:site_name" },
         { content: "Umarjon Alimdjanov | Web Developer Portfolio", property: "og:title" },
         { content: "Web developer from Tashkent: Vue, Nuxt, TypeScript. Projects, tech stack and CV.", property: "og:description" },
-        { content: "https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/", property: "og:url" },
-        { content: "https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/og-image.png", property: "og:image" },
+        { content: siteUrl, property: "og:url" },
+        { content: new URL('og-image.png', siteUrl).href, property: "og:image" },
         { content: "1200", property: "og:image:width" },
         { content: "630", property: "og:image:height" },
         { content: "Umarjon Alimdjanov, web developer", property: "og:image:alt" },
         { content: "summary_large_image", name: "twitter:card" },
         { content: "Umarjon Alimdjanov | Web Developer Portfolio", name: "twitter:title" },
         { content: "Web developer from Tashkent: Vue, Nuxt, TypeScript. Projects, tech stack and CV.", name: "twitter:description" },
-        { content: "https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/og-image.png", name: "twitter:image" },
+        { content: new URL('og-image.png', siteUrl).href, name: "twitter:image" },
       ],
       link: [
         { href: "/logo.png", rel: "icon" },
-        { href: "https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/", rel: "canonical" },
+        { href: siteUrl, rel: "canonical" },
       ],
       script: [
         { innerHTML: `(function () {
@@ -80,7 +82,7 @@ export default defineNuxtConfig({
           "@type": "Person",
           "name": "Umarjon Alimdjanov",
           "jobTitle": "Web Developer",
-          "url": "https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/",
+          "url": siteUrl,
           "sameAs": [
             "https://github.com/Lux1177",
             "https://www.linkedin.com/in/lux1177",

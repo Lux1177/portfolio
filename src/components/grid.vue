@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type {PortfolioTab} from "@/layout/config"
 
 import {DragGrid} from "@/lib/drag-grid";
 import GridItemContent from "@/components/grid-items/grid-item-content.vue";
@@ -7,7 +8,7 @@ import {tiles} from "@/layout/tiles";
 
 defineProps<{
 	/** Текущая вкладка: all | about | work */
-	tab: string,
+	tab: PortfolioTab,
 	draggable: boolean,
 }>()
 

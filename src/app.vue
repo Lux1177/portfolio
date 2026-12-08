@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type {PortfolioTab} from "@/layout/config"
 
 import './icons'
 import Background from "@/components/background.vue";
@@ -8,7 +9,7 @@ import Cursor from "@/components/cursor.vue";
 import { ref } from 'vue'
 import {useMediaQuery} from '@vueuse/core'
 
-const tab = ref('all')
+const tab = ref<PortfolioTab>('all')
 // На тач-экранах перетаскивание мешает скроллу, поэтому выключено.
 const isTouchPointer = useMediaQuery('(pointer: coarse)')
 

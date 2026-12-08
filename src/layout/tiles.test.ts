@@ -3,7 +3,7 @@ import {compact, collides, rectToItem} from '@/lib/drag-grid/engine'
 import {GRID_OPTIONS} from './config'
 import {tiles} from './tiles'
 
-const TABS = ['all', 'about', 'work']
+import {tabs as TABS} from './config'
 
 /** Защита от опечаток при ручном редактировании tiles.ts. */
 describe('таблица раскладок', () => {

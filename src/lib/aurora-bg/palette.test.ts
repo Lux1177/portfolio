@@ -11,7 +11,7 @@ describe('mixPalette', () => {
 
 	it('середина лежит между темами по каждому каналу', () => {
 		const mid = mixPalette(0.5)
-		mid.base.forEach((v, i) => expect(v).toBeCloseTo((LIGHT.base[i] + DARK.base[i]) / 2, 6))
+		for (const i of [0, 1, 2] as const) expect(mid.base[i]).toBeCloseTo((LIGHT.base[i] + DARK.base[i]) / 2, 6)
 		expect(mid.glowAmt).toBeCloseTo((LIGHT.glowAmt + DARK.glowAmt) / 2, 6)
 	})
 
@@ -24,7 +24,7 @@ describe('mixPalette', () => {
 	})
 
 	it('светлая база заметно ярче тёмной (стеклянные карточки читаются на обоих фонах)', () => {
-		const lum = (c: readonly number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+		const lum = (c: typeof LIGHT.base) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
 		expect(lum(DARK.base)).toBeLessThan(0.1)
 		expect(lum(LIGHT.base)).toBeGreaterThan(0.7)
 		expect(lum(LIGHT.base) - lum(DARK.base)).toBeGreaterThan(0.6)

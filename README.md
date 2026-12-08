@@ -38,6 +38,14 @@ npm run dev
 | `npm test` | Run the Vitest unit and server-rendering tests |
 | `npm run build` | Check TypeScript types and build for production |
 | `npm run preview` | Serve the production build locally |
+| `npm run test:browser` | Test the static build in Chromium |
+| `npm run benchmark:mobile` | Compare mobile cold loads with the WebGL and CSS backgrounds |
+
+For browser checks, run `npm run build` and `npx playwright install chromium` first.
+You can also point `CHROME_PATH` to an installed Chrome executable. The mobile benchmark
+runs three cold loads per background at 390 × 844, DPR 2, 4× CPU slowdown, 100 ms
+latency and 1.6 Mbit/s download. It reports median LCP, transferred bytes and main-thread
+task time over the first six seconds. CI runs the functional tests on pushes and pull requests.
 
 <details>
 <summary>Implementation and maintenance notes</summary>
@@ -114,8 +122,7 @@ node scripts/gen-icons.mjs
 ## Deploy checklist
 
 - Deploy the static files from `.output/public/` after running `npm run build`.
-- Site URL is set in `nuxt.config.ts` (canonical, `og:url`, `og:image`, JSON-LD), `public/robots.txt` and
-  `public/sitemap.xml`. When you move to a custom domain, replace the old address in all of them.
+- Set `SITE_URL` before building to change the canonical origin, social previews, JSON-LD, robots.txt and sitemap.xml together.
 - Preview card: `public/og-image.png` (1200x630). Replace with your own design if you like.
 
 </details>

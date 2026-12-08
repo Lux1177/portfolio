@@ -12,13 +12,13 @@ export interface LayoutItem {
 }
 
 /** Описание карточки: компонент и её раскладка для каждого брейкпоинта и вкладки. */
-export interface TileDef {
+export interface TileDef<B extends string = string, T extends string = string> {
 	id: string
 	component: Component
 	/** Подпись для скринридера при перетаскивании с клавиатуры. По умолчанию строится из id. */
 	label?: string
 	/** layouts[брейкпоинт][вкладка] = [x, y, w, h] */
-	layouts: Record<string, Record<string, Rect>>
+	layouts: Record<B, Record<T, Rect>>
 }
 
 export interface BreakpointDef {
@@ -37,7 +37,7 @@ export interface GridOptions {
 	/** Внутренний отступ контейнера, px. */
 	padding: number
 	/** По возрастанию minWidth. */
-	breakpoints: readonly BreakpointDef[]
+	breakpoints: readonly [BreakpointDef, ...BreakpointDef[]]
 }
 
 export interface GridMetrics {

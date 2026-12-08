@@ -132,7 +132,7 @@ describe('moveStep (клавиатура)', () => {
 
 	it('результат без пересечений и не изменяет вход', () => {
 		const snapshot = JSON.stringify(layout)
-		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+		for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
 			const result = moveStep(layout, 'b', dx, dy, 12)
 			expect(hasOverlap(result)).toBe(false)
 		}

@@ -37,13 +37,13 @@ const isReversed: ComputedRef<boolean> = computed(() => props.reverse);
 
 <style>
 .marquee {
-	@apply flex items-center justify-center overflow-hidden relative w-[100vw];
+	@apply flex items-center justify-start overflow-hidden relative w-full min-w-0;
 	--gap: 0.5rem;
 	gap: var(--gap);
 }
 
 .marquee__content {
-	@apply flex justify-start min-w-full shrink-0;
+	@apply flex justify-around w-max min-w-full shrink-0;
 	animation: scroll linear infinite;
 	gap: var(--gap);
 }

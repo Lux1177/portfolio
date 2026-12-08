@@ -78,7 +78,9 @@ const custom = shallowRef<{tab: string; bp: string; items: LayoutItem[]} | null>
 function dataLayout(bpName: string, tab: string = props.tab): LayoutItem[] {
 	return props.tiles.map((tile) => {
 		const byTab = tile.layouts[bpName]
-		return rectToItem(tile.id, byTab[tab] ?? byTab.all)
+		const rect = byTab?.[tab] ?? byTab?.all
+		if (!rect) throw new Error(`Missing layout for ${tile.id} at ${bpName}/${tab}`)
+		return rectToItem(tile.id, rect)
 	})
 }
 
@@ -93,7 +95,7 @@ const working = computed<LayoutItem[] | null>(() => {
 const layouts = computed(() => props.options.breakpoints.map((bp, k) =>
 	k === bpIndex.value && working.value ? working.value : dataLayout(bp.name)))
 
-const order = computed(() => new Map(sortLayout(layouts.value[bpIndex.value]).map((item, rank) => [item.id, rank])))
+const order = computed(() => new Map(sortLayout(layouts.value[bpIndex.value] ?? []).map((item, rank) => [item.id, rank])))
 
 // ---------- Стили ----------
 
@@ -240,7 +242,7 @@ let lastMove: PointerEvent | null = null
 
 function metricsFor(width: number): GridMetrics {
 	const {cols, gap, padding, breakpoints} = props.options
-	return {cols, gap, padding, rowHeight: breakpoints[bpIndex.value].rowHeight, width}
+	return {cols, gap, padding, rowHeight: (breakpoints[bpIndex.value] ?? breakpoints[0]).rowHeight, width}
 }
 
 function currentItems(): LayoutItem[] {
@@ -381,7 +383,9 @@ function onKeydown(e: KeyboardEvent, tile: TileDef) {
 		}
 	} else if (k && k.id === tile.id && e.key in ARROWS) {
 		e.preventDefault()
-		const [dx, dy] = ARROWS[e.key]
+		const direction = ARROWS[e.key]
+		if (!direction) return
+		const [dx, dy] = direction
 		const self = k.items.find((i) => i.id === tile.id)!
 		const items = moveStep(k.items, tile.id, dx, dy, props.options.cols)
 		const moved = items.find((i) => i.id === tile.id)!
