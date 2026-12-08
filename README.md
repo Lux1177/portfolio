@@ -1,20 +1,44 @@
-# Portfolio
+# Umarjon Alimdjanov · Web Developer Portfolio
 
-Personal portfolio based on Vue 3.
+I’m a web developer from Tashkent. I built this portfolio around a grid you can rearrange. Open the Work tab to explore six projects, or pick up a card and see how its neighbours make room.
 
-## Technologies used
+**[Explore the portfolio](https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/)** · [CV (PDF)](public/CV.pdf) · [LinkedIn](https://www.linkedin.com/in/lux1177)
 
-[VueJS](https://vuejs.org/) + [Vite](https://vitejs.dev/) + [TailwindCSS](https://tailwindcss.com/) + [Pinia](https://pinia.vuejs.org/)
+[![Umarjon Alimdjanov’s portfolio cover](public/og-image.png)](https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/)
 
-## Scripts
+## Selected projects
 
-```bash
-npm install
-npm run dev        # dev server
-npm run build      # type-check + production build
-npm run preview    # preview the production build
-npm test           # unit + SSR tests (vitest)
+| Project | What’s inside |
+| --- | --- |
+| [CRM System](https://github.com/Lux1177/crm-system-nuxt) | A solo CRM project built with Nuxt, Pinia and Appwrite. |
+| [E-Book](https://github.com/Lux1177/book-front) | A team project pairing a Vue frontend with a Symfony backend. |
+| [Symfony Starter Kit](https://github.com/Lux1177/api-starter-kit) | A starting point for APIs with API Platform, JWT authentication, MySQL and Docker. |
+
+## Inside the portfolio
+
+- **A grid built for this site.** Switching tabs moves the cards into a new arrangement. On desktop, focus a card and use **Space → arrow keys → Space** to move it, or **Esc** to cancel. Touch layouts keep scrolling available. [Grid engine](src/lib/drag-grid/engine.ts) · [Card layouts](src/layout/tiles.ts)
+- **An aurora drawn in real time.** A WebGL2 shader responds to the pointer and scroll position. It adapts its resolution on slower devices, renders a still frame for reduced motion and falls back to a CSS gradient when WebGL2 is unavailable. [Background renderer](src/lib/aurora-bg/renderer.ts)
+- **Two themes for the same cards.** Switch themes to see the glass tint, highlights and aurora change together. [Card styles](src/assets/main.css) · [Aurora palettes](src/lib/aurora-bg/palette.ts)
+
+## Run locally
+
+The site uses Vue 3, TypeScript, Vite, Pinia and Tailwind CSS.
+
+```sh
+git clone https://github.com/Lux1177/portfolio.git
+cd portfolio
+npm ci
+npm run dev
 ```
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Run the Vitest unit and server-rendering tests |
+| `npm run build` | Check TypeScript types and build for production |
+| `npm run preview` | Serve the production build locally |
+
+<details>
+<summary>Implementation and maintenance notes</summary>
 
 ## Layout engine (`src/lib/drag-grid`)
 
@@ -90,3 +114,5 @@ node scripts/gen-icons.mjs
 - Site URL is set in `index.html` (canonical, `og:url`, `og:image`, JSON-LD), `public/robots.txt` and
   `public/sitemap.xml`. When you move to a custom domain, replace the old address in all of them.
 - Preview card: `public/og-image.png` (1200x630). Replace with your own design if you like.
+
+</details>
