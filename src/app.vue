@@ -1,13 +1,14 @@
 <script lang="ts" setup>
 
+import './icons'
 import Background from "@/components/background.vue";
 import Navbar from "@/components/Navbar.vue";
 import Grid from "@/components/grid.vue";
 import Cursor from "@/components/cursor.vue";
-import {useNavbarStateStore} from "@/store/navbar";
+import { ref } from 'vue'
 import {useMediaQuery} from '@vueuse/core'
 
-const navbar = useNavbarStateStore()
+const tab = ref('all')
 // На тач-экранах перетаскивание мешает скроллу, поэтому выключено.
 const isTouchPointer = useMediaQuery('(pointer: coarse)')
 
@@ -18,9 +19,9 @@ const isTouchPointer = useMediaQuery('(pointer: coarse)')
 	<div class="overflow-hidden min-h-max">
 		<Background/>
 		<Cursor/>
-		<Navbar/>
+		<Navbar v-model="tab"/>
 		<div class="h-auto mb-36 pb-36 mx-auto 2xl:w-[70%] xl:w-[85%] lg:w-[90%] md:w-[95%] sm:w-[95%]">
-			<Grid :draggable="!isTouchPointer" :tab="navbar.tab"/>
+			<Grid :draggable="!isTouchPointer" :tab="tab"/>
 		</div>
 	</div>
 
@@ -29,7 +30,7 @@ const isTouchPointer = useMediaQuery('(pointer: coarse)')
 <style>
 
 * {
-	font-family: Montserrat, 'Roboto Condensed', sans-serif;
+	font-family: 'Montserrat Variable', 'Roboto Condensed', sans-serif;
 }
 
 
@@ -47,7 +48,7 @@ body {
 	}
 }
 
-#app {
+#__nuxt {
 	position: relative;
 }
 </style>

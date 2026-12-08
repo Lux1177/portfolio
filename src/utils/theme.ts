@@ -9,12 +9,12 @@ const STORAGE_KEY = 'theme'
 const THEME_COLOR: Record<Theme, string> = {light: '#e9e8ef', dark: '#07080d'}
 
 export function getCurrentTheme(): Theme {
-	// На сервере документа нет: отдаём светлую (клиентский инлайн-скрипт из index.html выставит нужную до отрисовки)
+	// На сервере документа нет: отдаём светлую (клиентский инлайн-скрипт из nuxt.config.ts выставит нужную до отрисовки)
 	if (typeof document === 'undefined') return 'light'
 	return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
-/** Гарантирует, что на <html> есть класс темы (на случай, если инлайн-скрипт из index.html не отработал). */
+/** Гарантирует, что на <html> есть класс темы (на случай, если инлайн-скрипт из nuxt.config.ts не отработал). */
 export function ensureThemeClass(fallback: Theme): void {
 	const cl = document.documentElement.classList
 	if (!cl.contains('light') && !cl.contains('dark')) applyThemeClass(fallback)

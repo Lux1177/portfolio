@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {createSSRApp, h} from 'vue'
+import {createSSRApp, defineComponent, h} from 'vue'
 import {renderToString} from 'vue/server-renderer'
 import Grid from './grid.vue'
 
@@ -9,6 +9,9 @@ describe('Grid (все карточки) на сервере', () => {
 		expect(typeof window).toBe('undefined')
 		const errors: unknown[] = []
 		const app = createSSRApp({render: () => h(Grid, {tab: 'all', draggable: true})})
+		// Plain Vue SSR does not install Nuxt's global components.
+		app.component('NuxtImg', { render: () => h('img') })
+		app.component('NuxtLink', defineComponent({ setup: (_, {slots}) => () => h('a', slots.default?.()) }))
 		app.config.errorHandler = (e) => errors.push(e)
 
 		const html = await renderToString(app)

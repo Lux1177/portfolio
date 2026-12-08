@@ -1,9 +1,8 @@
 <script lang="ts" setup>
-import {useNavbarStateStore} from "@/store/navbar";
 import {onBeforeUnmount, onMounted, ref, watch} from "vue";
 import {useSpotlight} from "@/utils/spotlight";
 
-const tab = ref('all')
+const tab = defineModel<string>({ required: true })
 const root = ref<HTMLElement | null>(null)
 const {onPointerMove, dispose} = useSpotlight(root)
 
@@ -19,9 +18,6 @@ function updateIndicator() {
 	measured.value = true
 }
 
-watch(tab, () => {
-	useNavbarStateStore().set(tab.value)
-}, {flush: 'post'})
 
 // flush: 'post', чтобы :checked уже обновился в DOM
 watch(tab, updateIndicator, {flush: 'post'})

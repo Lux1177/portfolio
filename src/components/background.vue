@@ -249,7 +249,7 @@ html {
 	background: radial-gradient(120% 90% at 50% 22%, transparent 55%, var(--vignette) 100%);
 }
 
-#app {
+#__nuxt {
 	@apply min-h-max h-full w-full;
 }
 </style>

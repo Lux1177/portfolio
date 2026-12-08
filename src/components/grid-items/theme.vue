@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import {Icon} from '@iconify/vue';
+import {Icon} from '@iconify/vue/offline';
 import {onBeforeUnmount, onMounted, ref} from 'vue';
 import {ensureThemeClass, getCurrentTheme, setTheme, type Theme, watchExternalTheme} from '@/utils/theme';
 
-// Начальная тема уже выставлена инлайн-скриптом в index.html (до отрисовки),
+// Начальная тема уже выставлена инлайн-скриптом в nuxt.config.ts (до отрисовки),
 // поэтому здесь просто читаем текущее состояние <html>.
 const theme = ref(getCurrentTheme())
 let stopWatching: (() => void) | undefined

@@ -22,7 +22,9 @@ I’m a web developer from Tashkent. I built this portfolio around a grid you ca
 
 ## Run locally
 
-The site uses Vue 3, TypeScript, Vite, Pinia and Tailwind CSS.
+Use Node.js 22.22.3+, 24.15.0+ (LTS), or 26+.
+
+The site uses Nuxt 4 (client-side rendering), Vue 3, TypeScript, Nuxt Image and Tailwind CSS. Montserrat is served locally. Image variants are generated alongside the static site so a production image server is unnecessary.
 
 ```sh
 git clone https://github.com/Lux1177/portfolio.git
@@ -111,7 +113,8 @@ node scripts/gen-icons.mjs
 
 ## Deploy checklist
 
-- Site URL is set in `index.html` (canonical, `og:url`, `og:image`, JSON-LD), `public/robots.txt` and
+- Deploy the static files from `.output/public/` after running `npm run build`.
+- Site URL is set in `nuxt.config.ts` (canonical, `og:url`, `og:image`, JSON-LD), `public/robots.txt` and
   `public/sitemap.xml`. When you move to a custom domain, replace the old address in all of them.
 - Preview card: `public/og-image.png` (1200x630). Replace with your own design if you like.
 

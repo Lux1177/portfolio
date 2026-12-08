@@ -1,11 +1,8 @@
 <script lang="ts" setup>
 import Slider from "@/components/grid-items/slider.vue";
 import {techs} from "@/components/grid-items/techs"
-import {Icon} from "@iconify/vue";
+import {Icon} from "@iconify/vue/offline";
 
-// Достаточно нескольких повторов, чтобы лента была шире экрана (Slider сам дублирует контент).
-const REPEATS = 3
-const items = Array.from({length: REPEATS}, (_, r) => techs.map((tech) => ({...tech, key: `${r}-${tech.name}`}))).flat()
 </script>
 
 <template>
@@ -13,8 +10,8 @@ const items = Array.from({length: REPEATS}, (_, r) => techs.map((tech) => ({...t
 	<div class="mx-7">
 
 		<div class="slider-container">
-			<Slider :speed="200">
-				<span v-for="tech in items" :key="tech.key" class="tech-icon-container">
+			<Slider :speed="67">
+				<span v-for="tech in techs" :key="tech.name" class="tech-icon-container">
 					<Icon :icon="tech.icon" class="tech-icon"/>
 				</span>
 			</Slider>

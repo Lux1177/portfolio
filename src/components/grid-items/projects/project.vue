@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 
-import {Icon} from "@iconify/vue";
+import {Icon} from "@iconify/vue/offline";
 
 
 defineProps({
@@ -47,12 +47,12 @@ defineProps({
 
 			<div class="flex uppercase font-semibold text-2xl items-center gap-2 dark:text-wh">
 				<h4>{{ projectName }}</h4>
-				<a :aria-label="`Open ${projectName} on GitHub`" :href="projectLink" class="transition-colors duration-300 rounded-full p-1.5 border border-transparent
+				<NuxtLink external :aria-label="`Open ${projectName} on GitHub`" :to="projectLink" class="transition-colors duration-300 rounded-full p-1.5 border border-transparent
 					hover:dark:bg-transparent hover:dark:border-gray-700/80 hover:bg-white hover:dark:text-wh relative
 					tooltip-container text-gray-800/70 hover:text-black dark:text-gray-400/80"
 				   rel="noopener noreferrer" target="_blank">
 					<Icon icon="icon-park-outline:send-one"/>
-				</a>
+				</NuxtLink>
 			</div>
 
 			<div class="dark:text-gray-300/90 text-[#2d2a73] flex gap-1.5 font-bold flex-wrap">

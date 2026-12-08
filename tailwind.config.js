@@ -4,7 +4,6 @@ export default {
 	plugins: [],
 	darkMode: 'selector',
 	content: [
-		'./index.html',
 		'./src/**/*.{vue,js,ts,jsx,tsx}',
 	],
 	theme: {

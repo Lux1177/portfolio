@@ -9,7 +9,7 @@ const link = 'https://github.com/Lux1177/crm-system-nuxt'
 
 <template>
 	<Project :project-link="link" :technologies="technologies" project-name="Crm System">
-		<img alt="CRM System home page" class="w-full h-full object-cover" decoding="async" height="681" loading="lazy" src="@/assets/img/crm-system.webp" width="1200">
+		<NuxtImg preset="project" alt="CRM System home page" class="w-full h-full object-cover" decoding="async" loading="lazy" src="/img/crm-system.webp" />
 	</Project>
 </template>
 

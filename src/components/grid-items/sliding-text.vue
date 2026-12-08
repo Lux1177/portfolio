@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import Slider from "@/components/grid-items/slider.vue";
-import {Icon} from "@iconify/vue";
+import {Icon} from "@iconify/vue/offline";
 </script>
 
 <template>

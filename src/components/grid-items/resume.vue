@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { Icon } from '@iconify/vue'
+import { Icon } from '@iconify/vue/offline'
 </script>
 
 <template>
@@ -13,12 +13,12 @@ import { Icon } from '@iconify/vue'
 			</h2>
 		</div>
 		<div class="flex gap-8 max-sm:gap-3">
-			<a aria-label="Download CV (PDF)" download href="/CV.pdf">
+			<NuxtLink external aria-label="Download CV (PDF)" download to="/CV.pdf">
 				<Icon class="icon" icon="hugeicons:inbox-download" />
-			</a>
-			<a aria-label="Open CV (PDF)" href="/CV.pdf" rel="noopener noreferrer" target="_blank">
+			</NuxtLink>
+			<NuxtLink external aria-label="Open CV (PDF)" to="/CV.pdf" rel="noopener noreferrer" target="_blank">
 				<Icon class="icon" icon="ph:eye" />
-			</a>
+			</NuxtLink>
 		</div>
 	</div>
 </template>
