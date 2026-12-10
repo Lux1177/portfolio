@@ -1,12 +1,15 @@
 <template>
-	<div class="marquee">
+	<div :class="{ 'marquee--ready': isMounted }" class="marquee">
 		<div
 			:class="{ reverse: isReversed }"
 			:style="{ animationDuration: animationSpeed }"
 			class="marquee__content">
 			<slot></slot>
 		</div>
+		<!-- The looping copy is purely visual: it is added after hydration to keep it out of the prerendered HTML,
+		     and both copies start animating in the same frame so the loop stays seamless. -->
 		<div
+			v-if="isMounted"
 			:class="{ reverse: isReversed }"
 			:style="{ animationDuration: animationSpeed }"
 			aria-hidden="true"
@@ -17,7 +20,7 @@
 </template>
 
 <script lang="ts" setup>
-import {computed, type ComputedRef} from 'vue';
+import {computed, onMounted, ref, type ComputedRef} from 'vue';
 
 const props = defineProps({
 	speed: {
@@ -32,6 +35,11 @@ const props = defineProps({
 
 const animationSpeed: ComputedRef<string> = computed(() => `${props.speed}s`);
 const isReversed: ComputedRef<boolean> = computed(() => props.reverse);
+const isMounted = ref(false);
+
+onMounted(() => {
+	isMounted.value = true;
+});
 
 </script>
 
@@ -46,6 +54,10 @@ const isReversed: ComputedRef<boolean> = computed(() => props.reverse);
 	@apply flex justify-around w-max min-w-full shrink-0;
 	animation: scroll linear infinite;
 	gap: var(--gap);
+}
+
+.marquee:not(.marquee--ready) .marquee__content {
+	animation-play-state: paused;
 }
 
 .marquee__item {

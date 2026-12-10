@@ -97,7 +97,6 @@ export default defineNuxtConfig({
           ]
         }) },
       ],
-      style: [{ innerHTML: ".boot { color: #1d1d1d; }\n\t\thtml.dark .boot { color: #e7e9ee; }\n\t\t.boot a { color: inherit; }" }],
     },
   },
 })
