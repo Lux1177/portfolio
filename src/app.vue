@@ -19,7 +19,9 @@ const isTouchPointer = useMediaQuery('(pointer: coarse)')
 
 	<div class="overflow-hidden min-h-max">
 		<Background/>
-		<Cursor/>
+		<ClientOnly>
+			<Cursor/>
+		</ClientOnly>
 		<Navbar v-model="tab"/>
 		<div class="h-auto mb-36 pb-36 mx-auto 2xl:w-[70%] xl:w-[85%] lg:w-[90%] md:w-[95%] sm:w-[95%]">
 			<Grid :draggable="!isTouchPointer" :tab="tab"/>

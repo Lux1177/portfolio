@@ -3,9 +3,10 @@ import {Icon} from '@iconify/vue/offline';
 import {onBeforeUnmount, onMounted, ref} from 'vue';
 import {ensureThemeClass, getCurrentTheme, setTheme, type Theme, watchExternalTheme} from '@/utils/theme';
 
-// Начальная тема уже выставлена инлайн-скриптом в nuxt.config.ts (до отрисовки),
-// поэтому здесь просто читаем текущее состояние <html>.
-const theme = ref(getCurrentTheme())
+// HTML пререндерится без знания темы пользователя, поэтому стартуем со 'light' и на сервере, и на клиенте
+// (иначе расхождение при гидрации). Реальную тему инлайн-скрипт из nuxt.config.ts уже выставил на <html>
+// до отрисовки: подложка и цвета ниже завязаны на html.dark, а состояние радиокнопок синхронизируем в onMounted.
+const theme = ref<Theme>('light')
 let stopWatching: (() => void) | undefined
 
 function select(value: Theme) {
@@ -15,6 +16,7 @@ function select(value: Theme) {
 }
 
 onMounted(() => {
+	theme.value = getCurrentTheme()
 	ensureThemeClass(theme.value)
 	// Системная тема / другая вкладка: UI, DOM и localStorage остаются синхронными.
 	stopWatching = watchExternalTheme((value) => {
@@ -79,7 +81,9 @@ onBeforeUnmount(() => stopWatching?.())
 	color: var(--tab-hover);
 }
 
-input[type=radio]:checked + .tpill {
+/* Активная кнопка по классу темы на <html>, а не по :checked: так верно уже в пререндеренном HTML */
+html:not(.dark) .tpill-light,
+html.dark .tpill-dark {
 	color: var(--tab-active);
 }
 
@@ -103,7 +107,7 @@ input[type=radio]:focus-visible + label {
 	transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
-#dark-theme:checked ~ .tpill-indicator {
+html.dark .tpill-indicator {
 	transform: translateX(100%);
 }
 
