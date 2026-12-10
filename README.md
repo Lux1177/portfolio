@@ -24,7 +24,7 @@ I’m a web developer from Tashkent. I built this portfolio around a grid you ca
 
 Use Node.js 22.22.3+, 24.15.0+ (LTS), or 26+.
 
-The site uses Nuxt 4 (client-side rendering), Vue 3, TypeScript, Nuxt Image and Tailwind CSS. Montserrat is served locally. Image variants are generated alongside the static site so a production image server is unnecessary.
+The site uses Nuxt 4 (statically prerendered with `nuxt generate`, then hydrated; the WebGL background and custom cursor start only in the browser), Vue 3, TypeScript, Nuxt Image and Tailwind CSS. Montserrat is served locally. Image variants are generated alongside the static site so a production image server is unnecessary.
 
 ```sh
 git clone https://github.com/Lux1177/portfolio.git

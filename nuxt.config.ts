@@ -13,7 +13,8 @@ const imagePresets = {
   project: { sizes: { sm: '360px', md: '480px', xl: '600px' } },
 }
 
-// CSR pages do not expose their images to Nitro's prerender crawler.
+// Explicit list of IPX variants to prerender, so every preset/density exists in .output/public
+// even if the crawler never sees a given srcset entry (e.g. the hidden dark map).
 const imageRoutes = readdirSync(new URL('./public/img/', import.meta.url))
   .filter(file => file.endsWith('.webp'))
   .flatMap(file => {
@@ -26,7 +27,6 @@ const imageRoutes = readdirSync(new URL('./public/img/', import.meta.url))
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-08',
-  ssr: false,
   srcDir: 'src/',
   modules: ['@nuxt/image'],
   components: { dirs: [] },

@@ -116,3 +116,36 @@ test('share preview works without JavaScript', async ({ browser, baseURL }) => {
   expect((await response.body()).subarray(0, 3)).toEqual(Buffer.from([0xff, 0xd8, 0xff]))
   await page.context().close()
 })
+
+test('prerendered HTML contains the full grid without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  await page.goto(baseURL)
+  await expect(page.locator('h1')).toHaveText('Umarjon Alimdjanov')
+  await expect(page.locator('.dg-item')).toHaveCount(17)
+  await expect(page.locator('a[href="https://github.com/Lux1177/crm-system-nuxt"]')).toHaveCount(1)
+  await expect(page.locator('img[data-nuxt-img]').first()).toHaveAttribute('srcset', /\/_ipx\/w_\d+\//)
+  await page.context().close()
+})
+
+test('dark theme hydrates without mismatches or toggle flicker', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ colorScheme: 'dark' })
+  const errors = []
+  page.on('console', msg => { if (msg.type() === 'error' || /hydrat/i.test(msg.text())) errors.push(msg.text()) })
+  page.on('pageerror', err => errors.push(err.message))
+  await page.goto(baseURL)
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await expect(page.locator('.dg-item').first()).toHaveAttribute('tabindex', '0') // hydrated
+  await expect(page.locator('#dark-theme')).toBeChecked()
+  expect(await page.locator('.tpill-indicator').evaluate(el => getComputedStyle(el).transform)).not.toBe('none')
+  expect(errors).toEqual([])
+  await page.context().close()
+})
+
+test('dark theme toggle is correct before the app bundle loads', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ colorScheme: 'dark' })
+  await page.route('**/_nuxt/**/*.js', route => route.abort()) // inline theme script still runs, Vue never hydrates
+  await page.goto(baseURL)
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  expect(await page.locator('.tpill-indicator').evaluate(el => getComputedStyle(el).transform)).not.toBe('none')
+  await page.context().close()
+})
