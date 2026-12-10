@@ -4,7 +4,7 @@ I’m a web developer from Tashkent. I built this portfolio around a grid you ca
 
 **[Explore the portfolio](https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/)** · [CV (PDF)](public/CV.pdf) · [LinkedIn](https://www.linkedin.com/in/lux1177)
 
-[![Umarjon Alimdjanov’s portfolio cover](public/og-image.png)](https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/)
+[![Umarjon Alimdjanov’s portfolio cover](public/portfolio-preview.jpg)](https://portfolio-ualimdjanov10-gmailcoms-projects.vercel.app/)
 
 ## Selected projects
 
